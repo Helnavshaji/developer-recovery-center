@@ -1,0 +1,171 @@
+import model.*;
+import service.*;
+import util.*;
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        DeveloperService developerService = new DeveloperService();
+        TaskService taskService = new TaskService();
+        IssueService issueService = new IssueService();
+        JournalService journalService = new JournalService();
+
+        Statistics statistics = new Statistics(
+                developerService,
+                taskService,
+                issueService,
+                journalService
+        );
+
+        int choice;
+
+        do {
+
+            Menu.displayMenu();
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Developer ID: ");
+                    int devId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Email: ");
+                    String email = sc.nextLine();
+
+                    System.out.print("Role: ");
+                    String role = sc.nextLine();
+
+                    developerService.addDeveloper(
+                            new Developer(devId, name, email, role));
+
+                    break;
+
+                case 2:
+
+                    developerService.viewDevelopers();
+                    break;
+
+                case 3:
+
+                    System.out.print("Task ID: ");
+                    int taskId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Title: ");
+                    String taskTitle = sc.nextLine();
+
+                    System.out.print("Description: ");
+                    String taskDesc = sc.nextLine();
+
+                    taskService.addTask(
+                            new Task(taskId, taskTitle, taskDesc));
+
+                    break;
+
+                case 4:
+
+                    taskService.viewTasks();
+                    break;
+
+                case 5:
+
+                    System.out.print("Task ID: ");
+                    int completeId = sc.nextInt();
+
+                    taskService.completeTask(completeId);
+
+                    break;
+
+                case 6:
+
+                    System.out.print("Issue ID: ");
+                    int issueId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Title: ");
+                    String issueTitle = sc.nextLine();
+
+                    System.out.print("Description: ");
+                    String issueDesc = sc.nextLine();
+
+                    System.out.print("Priority: ");
+                    String priority = sc.nextLine();
+
+                    issueService.addIssue(
+                            new Issue(issueId,
+                                    issueTitle,
+                                    issueDesc,
+                                    priority));
+
+                    break;
+
+                case 7:
+
+                    issueService.viewIssues();
+                    break;
+
+                case 8:
+
+                    System.out.print("Issue ID: ");
+                    int resolveId = sc.nextInt();
+
+                    issueService.resolveIssue(resolveId);
+
+                    break;
+
+                case 9:
+
+                    System.out.print("Journal ID: ");
+                    int journalId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Title: ");
+                    String journalTitle = sc.nextLine();
+
+                    System.out.print("Content: ");
+                    String journalContent = sc.nextLine();
+
+                    journalService.addJournal(
+                            new Journal(journalId,
+                                    journalTitle,
+                                    journalContent));
+
+                    break;
+
+                case 10:
+
+                    journalService.viewJournals();
+                    break;
+
+                case 11:
+
+                    statistics.showStatistics();
+                    break;
+
+                case 0:
+
+                    System.out.println("Goodbye!");
+                    break;
+
+                default:
+
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 0);
+
+        sc.close();
+    }
+}
