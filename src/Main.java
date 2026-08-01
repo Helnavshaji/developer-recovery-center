@@ -1,15 +1,20 @@
 import model.*;
 import service.*;
 import util.*;
-
+import auth.LoginService;
 import java.util.Scanner;
+import java.time.LocalDate;
 
 public class Main {
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
+        LoginService loginService = new LoginService();
 
+        if (!loginService.login()) {
+            return;
+        }
         DeveloperService developerService = new DeveloperService();
         TaskService taskService = new TaskService();
         IssueService issueService = new IssueService();
@@ -19,8 +24,7 @@ public class Main {
                 developerService,
                 taskService,
                 issueService,
-                journalService
-        );
+                journalService);
 
         int choice;
 
@@ -69,8 +73,20 @@ public class Main {
                     System.out.print("Description: ");
                     String taskDesc = sc.nextLine();
 
+                    System.out.print("Developer ID: ");
+                    int developerId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Due Date (yyyy-mm-dd): ");
+                    LocalDate dueDate = LocalDate.parse(sc.nextLine());
+
                     taskService.addTask(
-                            new Task(taskId, taskTitle, taskDesc));
+                            new Task(
+                                    taskId,
+                                    title,
+                                    description,
+                                    developerId,
+                                    dueDate));
 
                     break;
 
@@ -153,7 +169,19 @@ public class Main {
 
                     statistics.showStatistics();
                     break;
+                case 12:
 
+                    System.out.print("Developer ID: ");
+                    int id = sc.nextInt();
+
+                    taskService.viewTasksByDeveloper(id);
+
+                    break;
+                case 13:
+
+                    taskService.viewOverdueTasks();
+
+                    break;
                 case 0:
 
                     System.out.println("Goodbye!");

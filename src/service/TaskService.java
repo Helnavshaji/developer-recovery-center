@@ -3,6 +3,8 @@ package service;
 import model.Task;
 import java.util.ArrayList;
 import exception.TaskNotFoundException;
+import java.time.LocalDate;
+
 public class TaskService {
 
     private ArrayList<Task> tasks;
@@ -28,68 +30,105 @@ public class TaskService {
         }
     }
 
-    public Task searchTask(int id) throws TaskNotFoundException {
+    public void viewTasksByDeveloper(int developerId) {
 
-    for (Task task : tasks) {
+        boolean found = false;
 
-        if (task.getId() == id) {
-            return task;
+        for (Task task : tasks) {
+
+            if (task.getDeveloperId() == developerId) {
+
+                System.out.println(task);
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No tasks assigned.");
         }
     }
 
-    throw new TaskNotFoundException("Task not found.");
-}
+    public void viewOverdueTasks() {
+
+        boolean found = false;
+
+        for (Task task : tasks) {
+
+            if (!task.isCompleted()
+                    && task.getDueDate().isBefore(LocalDate.now())) {
+
+                System.out.println(task);
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No overdue tasks.");
+        }
+    }
+
+    public Task searchTask(int id) throws TaskNotFoundException {
+
+        for (Task task : tasks) {
+
+            if (task.getId() == id) {
+                return task;
+            }
+        }
+
+        throw new TaskNotFoundException("Task not found.");
+    }
 
     public void completeTask(int id) {
 
-    try {
+        try {
 
-        Task task = searchTask(id);
-        task.markCompleted();
+            Task task = searchTask(id);
+            task.markCompleted();
 
-        System.out.println("Task completed successfully.");
+            System.out.println("Task completed successfully.");
 
-    } catch (TaskNotFoundException e) {
+        } catch (TaskNotFoundException e) {
 
-        System.out.println(e.getMessage());
+            System.out.println(e.getMessage());
 
+        }
     }
-}
 
-   public void updateTask(int id, String title, String description) {
+    public void updateTask(int id, String title, String description) {
 
-    try {
+        try {
 
-        Task task = searchTask(id);
+            Task task = searchTask(id);
 
-        task.setTitle(title);
-        task.setDescription(description);
+            task.setTitle(title);
+            task.setDescription(description);
 
-        System.out.println("Task updated successfully.");
+            System.out.println("Task updated successfully.");
 
-    } catch (TaskNotFoundException e) {
+        } catch (TaskNotFoundException e) {
 
-        System.out.println(e.getMessage());
+            System.out.println(e.getMessage());
 
+        }
     }
-}
 
-   public void deleteTask(int id) {
+    public void deleteTask(int id) {
 
-    try {
+        try {
 
-        Task task = searchTask(id);
+            Task task = searchTask(id);
 
-        tasks.remove(task);
+            tasks.remove(task);
 
-        System.out.println("Task deleted successfully.");
+            System.out.println("Task deleted successfully.");
 
-    } catch (TaskNotFoundException e) {
+        } catch (TaskNotFoundException e) {
 
-        System.out.println(e.getMessage());
+            System.out.println(e.getMessage());
 
+        }
     }
-}
 
     public void viewCompletedTasks() {
 

@@ -1,16 +1,22 @@
 package model;
 
+import java.time.LocalDate;
+
 public class Task {
 
     private int id;
     private String title;
     private String description;
     private boolean completed;
+    private int developerId;
+    private LocalDate dueDate;
 
-    public Task(int id, String title, String description) {
+    public Task(int id, String title, String description, int developerId, LocalDate dueDate) {
         this.id = id;
         this.title = title;
         this.description = description;
+        this.developerId = developerId;
+        this.dueDate = dueDate;
         this.completed = false;
     }
 
@@ -26,6 +32,14 @@ public class Task {
         return description;
     }
 
+    public int getDeveloperId() {
+        return developerId;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
     public boolean isCompleted() {
         return completed;
     }
@@ -38,6 +52,10 @@ public class Task {
         this.description = description;
     }
 
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
+
     public void markCompleted() {
         this.completed = true;
     }
@@ -48,6 +66,8 @@ public class Task {
                 "id=" + id +
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
+                ", developerId=" + developerId +
+                ", dueDate=" + dueDate +
                 ", completed=" + completed +
                 '}';
     }

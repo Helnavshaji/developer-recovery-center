@@ -21,7 +21,8 @@ public class Menu {
         System.out.println("10. View Journals");
 
         System.out.println("11. View Statistics");
-
+        System.out.println("12. View Tasks By Developer");
+        System.out.println("13. View Overdue Tasks");
         System.out.println("0. Exit");
 
         System.out.print("\nEnter your choice : ");
