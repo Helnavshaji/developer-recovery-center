@@ -84,11 +84,10 @@ public class Main {
                     taskService.addTask(
                             new Task(
                                     taskId,
-                                    title,
-                                    description,
+                                    taskTitle,
+                                    taskDesc,
                                     developerId,
                                     dueDate));
-
                     break;
 
                 case 4:
