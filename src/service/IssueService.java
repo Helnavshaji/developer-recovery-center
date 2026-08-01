@@ -2,6 +2,8 @@ package service;
 
 import model.Issue;
 import java.util.ArrayList;
+
+import enums.Priority;
 import exception.IssueNotFoundException;
 public class IssueService {
 
@@ -60,7 +62,7 @@ public class IssueService {
     public void updateIssue(int id,
                         String title,
                         String description,
-                        String priority) {
+                        Priority priority) {
 
     try {
 

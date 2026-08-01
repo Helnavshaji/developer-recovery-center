@@ -4,6 +4,7 @@ import util.*;
 import auth.LoginService;
 import java.util.Scanner;
 import java.time.LocalDate;
+import enums.Priority;
 
 public class Main {
 
@@ -115,10 +116,38 @@ public class Main {
 
                     System.out.print("Description: ");
                     String issueDesc = sc.nextLine();
+                    System.out.println("Priority:");
+                    System.out.println("1. LOW");
+                    System.out.println("2. MEDIUM");
+                    System.out.println("3. HIGH");
+                    System.out.println("4. CRITICAL");
 
-                    System.out.print("Priority: ");
-                    String priority = sc.nextLine();
+                    int priorityChoice = sc.nextInt();
+                    sc.nextLine();
 
+                    Priority priority;
+
+                    switch (priorityChoice) {
+
+                        case 1:
+                            priority = Priority.LOW;
+                            break;
+
+                        case 2:
+                            priority = Priority.MEDIUM;
+                            break;
+
+                        case 3:
+                            priority = Priority.HIGH;
+                            break;
+
+                        case 4:
+                            priority = Priority.CRITICAL;
+                            break;
+
+                        default:
+                            priority = Priority.LOW;
+                    }
                     issueService.addIssue(
                             new Issue(issueId,
                                     issueTitle,

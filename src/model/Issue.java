@@ -1,14 +1,15 @@
 package model;
+import enums.Priority;
 
 public class Issue {
 
     private int id;
     private String title;
     private String description;
-    private String priority;
+    private Priority priority;
     private boolean resolved;
 
-    public Issue(int id, String title, String description, String priority) {
+    public Issue(int id, String title, String description, Priority priority) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -28,7 +29,7 @@ public class Issue {
         return description;
     }
 
-    public String getPriority() {
+    public Priority getPriority() {
         return priority;
     }
 
@@ -44,7 +45,7 @@ public class Issue {
         this.description = description;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(Priority priority) {
         this.priority = priority;
     }
 
